@@ -1,0 +1,352 @@
+/* Qidian (起點中文網) specifics layered on top of outlook.css / theme-gmail.css.
+ * Everything is scoped to #to-outlook-root.to-qd-root so the Threads UI is untouched.
+ * Colours come from the --to-* variables so both themes keep working. */
+
+#to-outlook-root.to-qd-root .to-qd-pill {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: rgba(71, 158, 245, 0.14);
+  border: 1px solid rgba(71, 158, 245, 0.32);
+  color: #84c5ff;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.to-theme-gmail #to-outlook-root.to-qd-root .to-qd-pill {
+  background: #e8f0fe;
+  border-color: #d2e3fc;
+  color: #1967d2;
+}
+
+/* Prominent light / dark switch in the menubar (Outlook theme). */
+#to-outlook-root.to-qd-root .to-qd-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-right: 10px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid var(--to-border);
+  background: var(--to-bg-hover);
+  color: var(--to-text-primary);
+  font-size: 12.5px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#to-outlook-root.to-qd-root .to-qd-theme-toggle:hover {
+  border-color: var(--to-accent);
+  color: var(--to-accent);
+}
+
+#to-outlook-root.to-qd-root .to-qd-theme-toggle:focus-visible {
+  outline: 2px solid var(--to-accent);
+  outline-offset: 1px;
+}
+
+#to-outlook-root.to-qd-root .to-qd-count {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--to-text-muted);
+}
+
+/* Anchors used as names must look like the surrounding text. */
+#to-outlook-root.to-qd-root .to-qd-link,
+#to-outlook-root.to-qd-root .to-qd-link:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+#to-outlook-root.to-qd-root .to-qd-link:hover {
+  text-decoration: underline;
+}
+
+#to-outlook-root.to-qd-root .to-qd-link.to-sender-name {
+  font-size: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#to-outlook-root.to-qd-root .to-qd-bookline {
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: var(--to-text-muted);
+}
+
+#to-outlook-root.to-qd-root .to-email-body a.to-qd-bookline-link,
+#to-outlook-root.to-qd-root .to-qd-bookline a {
+  color: var(--to-accent);
+  text-decoration: none;
+}
+
+/* ---------- Chapter body (the "email" text) ---------- */
+#to-outlook-root.to-qd-root .to-qd-article {
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--to-text-primary);
+  letter-spacing: 0.01em;
+  max-width: 46em;
+}
+
+#to-outlook-root.to-qd-root .to-qd-para {
+  margin: 0 0 0.9em;
+  text-indent: 2em;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+#to-outlook-root.to-qd-root .to-qd-para.to-qd-muted {
+  text-indent: 0;
+  color: var(--to-text-muted);
+}
+
+html.to-theme-gmail #to-outlook-root.to-qd-root .to-qd-article {
+  color: #1f1f1f;
+}
+
+/* Author's note, styled like a quoted card. */
+#to-outlook-root.to-qd-root .to-qd-note {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--to-bg-hover);
+  border: 1px solid var(--to-border);
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--to-text-secondary);
+}
+
+#to-outlook-root.to-qd-root .to-qd-note-title {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--to-text-muted);
+}
+
+#to-outlook-root.to-qd-root .to-qd-note p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Prev / contents / next buttons. */
+#to-outlook-root.to-qd-root .to-qd-nav {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+#to-outlook-root.to-qd-root .to-qd-nav .to-thread-btn {
+  text-decoration: none !important;
+  min-width: 96px;
+  justify-content: center;
+}
+
+#to-outlook-root.to-qd-root .to-thread-btn.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: default;
+}
+
+#to-outlook-root.to-qd-root .to-qd-origin {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 12px;
+}
+
+#to-outlook-root.to-qd-root .to-qd-origin a {
+  color: var(--to-text-muted);
+  text-decoration: none;
+}
+
+#to-outlook-root.to-qd-root .to-qd-origin a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Book overview ---------- */
+#to-outlook-root.to-qd-root .to-qd-book {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+#to-outlook-root.to-qd-root .to-qd-cover {
+  flex-shrink: 0;
+  width: 112px;
+  height: auto;
+  max-height: 168px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--to-border);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  background: var(--to-bg-card);
+}
+
+html.to-theme-gmail #to-outlook-root.to-qd-root .to-qd-cover {
+  box-shadow: 0 2px 8px rgba(60, 64, 67, 0.25);
+}
+
+#to-outlook-root.to-qd-root .to-qd-book-info {
+  flex: 1;
+  min-width: 0;
+}
+
+#to-outlook-root.to-qd-root .to-qd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+#to-outlook-root.to-qd-root .to-qd-intro .to-qd-para {
+  font-size: 15.5px;
+  line-height: 1.85;
+}
+
+#to-outlook-root.to-qd-root .to-qd-latest {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--to-border);
+  font-size: 13px;
+  color: var(--to-text-secondary);
+  word-break: break-word;
+}
+
+#to-outlook-root.to-qd-root .to-qd-latest a {
+  color: var(--to-accent);
+  text-decoration: none;
+}
+
+#to-outlook-root.to-qd-root .to-qd-latest a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Resizable columns (folder pane / mail list / reading pane) ---------- */
+/* Inline --to-qd-folder-w / --to-qd-list-w are set by qidian-ui.js when the user
+ * has dragged a splitter; without them these rules fall back to the theme defaults. */
+#to-outlook-root.to-qd-root .to-folder-pane {
+  width: var(--to-qd-folder-w, 210px);
+}
+
+#to-outlook-root.to-qd-root .to-list-pane {
+  width: var(--to-qd-list-w, 348px);
+}
+
+html.to-theme-gmail #to-outlook-root.to-qd-root .to-folder-pane {
+  width: var(--to-qd-folder-w, 256px);
+}
+
+/* Gmail keeps a 72px icon rail when the folder pane is collapsed. */
+html.to-theme-gmail #to-outlook-root.to-qd-root .to-folder-pane.collapsed {
+  width: 72px;
+}
+
+html.to-theme-gmail #to-outlook-root.to-qd-root .to-list-pane {
+  width: var(--to-qd-list-w, min(720px, 46vw));
+}
+
+/* The splitter replaces the old fixed gap before the reading pane. */
+#to-outlook-root.to-qd-root .to-reading-pane {
+  margin-left: 0;
+}
+
+/* Drag handles between 我的最愛 | 收件匣 | 閱讀窗格 */
+#to-outlook-root.to-qd-root .to-qd-splitter {
+  flex: 0 0 6px;
+  width: 6px;
+  align-self: stretch;
+  position: relative;
+  z-index: 8;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+  outline: none;
+}
+
+#to-outlook-root.to-qd-root .to-qd-splitter::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: transparent;
+  transition: background 0.12s;
+}
+
+#to-outlook-root.to-qd-root .to-qd-splitter:hover::after,
+#to-outlook-root.to-qd-root .to-qd-splitter:focus-visible::after,
+#to-outlook-root.to-qd-root .to-qd-splitter.active::after {
+  background: var(--to-accent);
+  opacity: 0.8;
+}
+
+/* Folder pane collapsed (Outlook hides it, Gmail turns it into a rail): no folder handle. */
+#to-outlook-root.to-qd-root .to-folder-pane.collapsed + .to-qd-folder-splitter {
+  display: none;
+}
+
+#to-outlook-root.to-qd-root.to-qd-resizing,
+#to-outlook-root.to-qd-root.to-qd-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* Narrow reading pane (small window or after widening the left columns):
+ * stack the sender actions below the sender so nothing gets squeezed. */
+#to-outlook-root.to-qd-root .to-reading-pane {
+  container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+  #to-outlook-root.to-qd-root .to-sender-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #to-outlook-root.to-qd-root .to-sender-left {
+    flex: 1 1 100%;
+  }
+
+  #to-outlook-root.to-qd-root .to-sender-meta {
+    flex: 1;
+  }
+
+  #to-outlook-root.to-qd-root .to-sender-email {
+    word-break: break-all;
+  }
+
+  #to-outlook-root.to-qd-root .to-recipient-row {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  #to-outlook-root.to-qd-root .to-sender-right {
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  #to-outlook-root.to-qd-root .to-qd-book {
+    flex-direction: column;
+  }
+  #to-outlook-root.to-qd-root .to-qd-article {
+    font-size: 16px;
+  }
+}

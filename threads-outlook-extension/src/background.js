@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS = {
   recipientName: '目前使用者',
   tabTitle: '郵件 - Outlook',
   theme: 'outlook',
+  qidianTheme: 'light',
   language: 'auto'
 };
 
@@ -48,7 +49,9 @@ chrome.commands.onCommand.addListener(async (command) => {
       'https://www.threads.com/*',
       'https://threads.com/*',
       'https://www.threads.net/*',
-      'https://threads.net/*'
+      'https://threads.net/*',
+      'https://www.qidian.com/book/*',
+      'https://www.qidian.com/chapter/*'
     ]
   });
   for (const tab of tabs) {

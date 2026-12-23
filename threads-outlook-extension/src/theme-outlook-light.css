@@ -1,0 +1,481 @@
+/* New Outlook LIGHT palette for Qidian (起點中文網) pages.
+ *
+ * Activated by html.to-theme-outlook-light (set by boot.js / qidian-content.js
+ * when settings.qidianTheme === 'light'). The layout, markup and class names
+ * stay the Outlook ones from outlook.css — only colours change, so Qidian is
+ * always the Outlook interface, just dark or light.
+ *
+ * Everything below is scoped to #to-outlook-root.to-qd-root (plus the boot
+ * backdrop) so the Threads UI is never touched by this file.
+ */
+
+/* ---------- boot cover / page backdrop ---------- */
+html.to-theme-outlook-light.to-outlook-boot,
+html.to-theme-outlook-light.to-outlook-active {
+  background-color: #f3f2f1 !important;
+  color-scheme: light;
+}
+
+html.to-theme-outlook-light.to-outlook-boot::before,
+html.to-theme-outlook-light.to-outlook-active::before {
+  background-color: #f3f2f1;
+  background-image: none;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root {
+  --to-bg-app: #f3f2f1;
+  --to-bg-pane: #ffffff;
+  --to-bg-pane-alt: #ffffff;
+  --to-bg-ribbon: #ffffff;
+  --to-bg-card: #ffffff;
+  --to-bg-hover: #f0f0f0;
+  --to-bg-selected: #e8f1fb;
+  --to-border: #e3e3e3;
+  --to-border-light: #d6d6d6;
+  --to-accent: #0f6cbd;
+  --to-accent-btn: #0f6cbd;
+  --to-accent-btn-hover: #115ea3;
+  --to-text-primary: #242424;
+  --to-text-secondary: #424242;
+  --to-text-muted: #616161;
+  --to-text-unread: #0f6cbd;
+  --to-green: #107c10;
+  --to-red: #c50f1f;
+  --to-pink: #c239b3;
+
+  background-color: #f3f2f1;
+  background-image: none;
+  color: var(--to-text-primary);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.38);
+}
+
+/* ---------- top menu bar ---------- */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-menubar {
+  background: #f3f2f1;
+  backdrop-filter: none;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-hamburger-btn,
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-menu-tab {
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-hamburger-btn:hover,
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-menu-tab:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #1a1a1a;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-menu-tab.active {
+  color: #1f1f1f;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-search-wrap {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-search-wrap:focus-within {
+  background: #ffffff;
+  border-color: var(--to-accent);
+  box-shadow: 0 1px 0 var(--to-accent);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-search-wrap > svg {
+  color: #616161;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-search-clear:hover {
+  color: #1a1a1a;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-subtle-status {
+  background: rgba(0, 0, 0, 0.05);
+  color: #616161;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-subtle-status.boss-on {
+  color: #0f6cbd;
+  background: rgba(15, 108, 189, 0.12);
+}
+
+/* ---------- far-left app rail ---------- */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-app-rail {
+  background: #f3f2f1;
+  border-right: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-rail-btn {
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-rail-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #1a1a1a;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-rail-btn.active {
+  color: #0f6cbd;
+  background: rgba(15, 108, 189, 0.12);
+}
+
+/* ---------- command ribbon ---------- */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-ribbon {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-ribbon-sep {
+  background: #dcdcdc;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-ribbon-btn {
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-ribbon-btn:hover:not(:disabled) {
+  background: #f0f0f0;
+  color: #1a1a1a;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-ribbon-btn.active {
+  background: rgba(15, 108, 189, 0.12);
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-copilot-orb {
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- folder pane (我的最愛 / 卷冊) ---------- */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-left-dock {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-pane {
+  background: #ffffff;
+  border-right: 1px solid #ececec;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-section-title {
+  color: #1f1f1f;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-section-title:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-divider {
+  background: #ececec;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-item {
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-item:hover {
+  background: #f0f0f0;
+  color: #1a1a1a;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-item.active {
+  background: #dbe9f9;
+  color: #0f3d63;
+  box-shadow: inset 3px 0 0 #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-count {
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-folder-count.muted {
+  color: #616161;
+}
+
+/* ---------- mail list pane (收件匣) ---------- */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-list-pane {
+  background: #ffffff;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-list-header {
+  border-bottom-color: #ececec;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-list-title {
+  color: #1f1f1f;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-icon-btn {
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-icon-btn:hover {
+  background: #f0f0f0;
+  color: #1a1a1a;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-icon-btn.active {
+  color: #0f6cbd;
+  background: rgba(15, 108, 189, 0.12);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-bucket-header {
+  background: #f7f7f7;
+  border-bottom-color: #ececec;
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-row {
+  border-bottom-color: #f0f0f0;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-row:hover {
+  background: #f5f5f5;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-row.unread {
+  border-left-color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-row.selected {
+  background: #e8f1fb !important;
+  box-shadow: inset 0 0 0 1px #c7ddf5;
+  border-left-color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-chevron {
+  color: #8a8a8a;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-row.unread .to-mail-sender {
+  color: #1f1f1f;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-row.unread .to-mail-subject,
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-row.unread .to-mail-time {
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-subject {
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mail-preview {
+  color: #616161;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-empty-list {
+  color: #616161;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-load-more-btn {
+  background: #ffffff !important;
+  border-color: #c8c8c8 !important;
+  color: #242424 !important;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-load-more-btn:hover {
+  background: #f3f2f1 !important;
+  color: #1a1a1a !important;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-subpage-banner {
+  background: #eef6fc;
+  border-bottom-color: #c7e0f4;
+  color: #0f3d63;
+}
+
+/* ---------- reading pane ---------- */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-reading-card {
+  background: #ffffff;
+  border-color: #e0e0e0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-reading-subject-bar {
+  background: #ffffff;
+  border-bottom-color: #ececec;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-reading-subject {
+  color: #1f1f1f;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-summary-pill {
+  background: #eef6fc !important;
+  border-color: #c7e0f4 !important;
+  color: #0f6cbd !important;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-summary-pill:hover {
+  background: #dfeefb !important;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-summary-box {
+  background: #f7f9fb;
+  border-color: #e0e5ea;
+  color: #242424;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-summary-box a {
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-sender-card {
+  background: #ffffff;
+  border-color: #e8e8e8;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-action-pill {
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-action-pill:hover {
+  background: #f0f0f0;
+  color: #1a1a1a;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-action-pill.flagged {
+  color: #c2410c;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-blocked-banner {
+  background: #f7f7f7;
+  border-color: #ececec;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-outline-btn {
+  background: #ffffff !important;
+  border-color: #c8c8c8 !important;
+  color: #242424 !important;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-outline-btn:hover {
+  background: #f0f0f0 !important;
+  color: #1a1a1a !important;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-email-body {
+  color: #242424;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-email-body a {
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-tag-pill {
+  background: #eef6fc;
+  border-color: #c7e0f4;
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-thread-controls {
+  border-top-color: #ececec;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-thread-btn {
+  background: #ffffff !important;
+  border-color: #c8c8c8 !important;
+  color: #242424 !important;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-thread-btn:hover {
+  background: #f0f0f0 !important;
+  color: #1a1a1a !important;
+}
+
+/* Boss key mock emails */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mock-card {
+  color: #242424;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mock-kicker {
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mock-heading {
+  color: #1f1f1f;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mock-alert-title {
+  color: #c50f1f;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mock-alert-sub {
+  color: #a8431c;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-mock-box {
+  background: #f7f9fb;
+  border-color: #e0e5ea;
+}
+
+/* ---------- help modal / dropdown / toast ---------- */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-modal-backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-help-dialog {
+  background: #ffffff;
+  border-color: #d6d6d6;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-help-dialog h3 {
+  color: #1f1f1f;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-shortcut-row {
+  color: #424242;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-kbd {
+  background: #f3f2f1;
+  border-color: #c8c8c8;
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-dropdown-menu {
+  background: #ffffff;
+  border-color: #d6d6d6;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-dropdown-item {
+  color: #242424;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-dropdown-item:hover {
+  background: #f0f0f0;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-toast {
+  background: #ffffff;
+  border-color: #0f6cbd;
+  color: #0f3d63;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Qidian-specific bits (qidian.css dark defaults) ---------- */
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-qd-pill {
+  background: #eef6fc;
+  border-color: #c7e0f4;
+  color: #0f6cbd;
+}
+
+html.to-theme-outlook-light #to-outlook-root.to-qd-root .to-qd-cover {
+  border-color: #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  background: #f3f2f1;
+}

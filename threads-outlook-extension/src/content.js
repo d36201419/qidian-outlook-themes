@@ -1,6 +1,9 @@
 (() => {
   'use strict';
 
+  // Qidian (起點中文網) pages are handled by qidian-content.js.
+  if (/(^|\.)qidian\.com$/i.test(location.hostname)) return;
+
   const DEFAULT_SETTINGS = {
     enabled: true,
     blurMedia: true,
@@ -11,6 +14,7 @@
     recipientName: '目前使用者',
     tabTitle: '郵件 - Outlook',
     theme: 'outlook',
+    qidianTheme: 'light',
     language: 'auto'
   };
 
