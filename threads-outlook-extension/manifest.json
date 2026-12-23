@@ -25,7 +25,9 @@
     "https://www.threads.com/*",
     "https://threads.com/*",
     "https://www.threads.net/*",
-    "https://threads.net/*"
+    "https://threads.net/*",
+    "https://www.qidian.com/book/*",
+    "https://www.qidian.com/chapter/*"
   ],
   "background": {
     "service_worker": "src/background.js"
@@ -36,11 +38,15 @@
         "https://www.threads.com/*",
         "https://threads.com/*",
         "https://www.threads.net/*",
-        "https://threads.net/*"
+        "https://threads.net/*",
+        "https://www.qidian.com/book/*",
+        "https://www.qidian.com/chapter/*"
       ],
       "css": [
         "src/outlook.css",
-        "src/theme-gmail.css"
+        "src/theme-gmail.css",
+        "src/qidian.css",
+        "src/theme-outlook-light.css"
       ],
       "js": [
         "src/i18n.js",
@@ -53,13 +59,18 @@
         "https://www.threads.com/*",
         "https://threads.com/*",
         "https://www.threads.net/*",
-        "https://threads.net/*"
+        "https://threads.net/*",
+        "https://www.qidian.com/book/*",
+        "https://www.qidian.com/chapter/*"
       ],
       "js": [
         "src/fake-emails.js",
         "src/threads-parser.js",
         "src/outlook-ui.js",
-        "src/content.js"
+        "src/content.js",
+        "src/qidian-parser.js",
+        "src/qidian-ui.js",
+        "src/qidian-content.js"
       ],
       "run_at": "document_end"
     }

@@ -1,6 +1,6 @@
 # Threads Themes
 
-Threads Themes 可以把 Threads 換成郵件信箱的外觀。你可以選擇安裝 Chrome / Edge 擴充套件（Manifest V3）或使用者腳本（Tampermonkey / Greasemonkey）。提供兩種主題：**新版 Outlook（深色）** 和 **Gmail（淺色）**，另外還有圖片模糊、老闆鍵（`Esc`）、分頁偽裝等功能。功能說明請看 [threads-outlook-extension/README.md](threads-outlook-extension/README.md)。
+Threads Themes 可以把 [Threads](https://www.threads.com/) 和 [起點中文網](https://www.qidian.com/)（書本頁與章節頁）換成郵件信箱的外觀。你可以選擇安裝 Chrome / Edge 擴充套件（Manifest V3）或使用者腳本（Tampermonkey / Greasemonkey）。提供兩種主題：**新版 Outlook（深色）** 和 **Gmail（淺色）**；起點中文網維持 Outlook 介面，但預設是白底的 **新版 Outlook（淺色）**，可切換深色。另外還有圖片模糊、老闆鍵（`Esc`）、分頁偽裝等功能。功能說明請看 [threads-outlook-extension/README.md](threads-outlook-extension/README.md)。
 
 - 下載：[最新版本](https://github.com/letaidowaht/threads-themes/releases/latest)
 - 安裝頁：GitHub Pages（由 `pages.yml` 部署）
@@ -9,9 +9,11 @@ Threads Themes 可以把 Threads 換成郵件信箱的外觀。你可以選擇�
 
 1. 安裝 [Tampermonkey](https://www.tampermonkey.net/) 或 Firefox 的 [Greasemonkey](https://addons.mozilla.org/firefox/addon/greasemonkey/)。使用 Chromium 系瀏覽器時，請在 Tampermonkey 的擴充功能詳細資料中開啟「允許使用者指令碼」（Allow User Scripts）。
 2. 在安裝頁點「安裝使用者腳本」並確認安裝，或從[最新版本](https://github.com/letaidowaht/threads-themes/releases/latest)下載 `threads-themes.user.js`，在腳本管理器中匯入。若該版本尚未提供腳本，可依下方開發步驟自行建置。
-3. 重新整理 [Threads](https://www.threads.com/)。請勿同時啟用本專案的擴充套件和腳本，以免載入兩次。
+3. 重新整理 [Threads](https://www.threads.com/) 或起點中文網的書本頁（`https://www.qidian.com/book/<書號>/`）、章節頁（`https://www.qidian.com/chapter/<書號>/<章節號>/`）。請勿同時啟用本專案的擴充套件和腳本，以免載入兩次。
 
-從 Outlook 的「檢視」或 Gmail 的齒輪選單切換主題。按 `Esc` 切換工作郵件，按 `Alt+Shift+O` 在原版 Threads 與信箱之間切換。腳本管理器的選單也可以切換介面、設定分頁偽裝、顯示信箱、收件人名稱及分頁標題。其他已開啟的分頁重新整理後套用設定。
+從 Outlook 的「檢視」、Gmail 的齒輪選單或擴充套件彈出視窗的「介面主題」切換 Threads 的主題（新版 Outlook 深色／Gmail 淺色）。起點中文網固定使用 Outlook 介面，預設是「新版 Outlook（淺色）」；點右上角的「深色模式／淺色模式」按鈕、按 `T`，或在彈出視窗的「起點中文網外觀」切換深色／淺色，切換後立刻生效並記住。按 `Esc` 切換工作郵件，按 `Alt+Shift+O` 在原版網站與信箱之間切換。腳本管理器的選單也可以切換介面、設定分頁偽裝、顯示信箱、收件人名稱及分頁標題。其他已開啟的分頁重新整理後套用設定。
+
+在起點中文網，書本頁的目錄會變成郵件清單（各卷是資料夾，章節是郵件），章節頁的內文則是閱讀窗格；先造訪書本頁再點章節，清單會保留完整目錄。閱讀進度與星號標記只存在瀏覽器本機。清單左側的卷冊欄和章節清單欄之間的邊界可以左右拖曳調整寬度（按兩下重設），讓右邊的閱讀窗格變大或變小。
 
 ## 文件
 
@@ -68,13 +70,18 @@ node --test scripts/userscript.test.mjs  # 建置後檢查腳本、安裝連結�
 | `src/threads-parser.js` | 從 Threads 的 DOM 抓資料，只回傳純資料 |
 | `src/outlook-ui.js` | 渲染整個 UI（兩種主題共用同一份 DOM） |
 | `src/outlook.css` / `src/theme-gmail.css` | Outlook 樣式，以及 Gmail 的覆寫樣式 |
+| `src/theme-outlook-light.css` | 新版 Outlook 淺色調色盤，只套用在起點頁面（`html.to-theme-outlook-light #to-outlook-root.to-qd-root`），介面結構不變 |
+| `src/qidian-parser.js` | 從起點中文網書本頁、章節頁的 DOM 抓資料，只回傳純資料 |
+| `src/qidian-ui.js` | 起點的書本頁／章節頁介面（沿用同一套信箱外殼 class） |
+| `src/qidian-content.js` | 起點頁面的設定、啟用與停用、分頁偽裝、MutationObserver |
+| `src/qidian.css` | 起點專用的樣式（小說內文、封面、作家說等），掛在 `#to-outlook-root.to-qd-root` 之下 |
 
 - **防止閃爍**：隱藏 Threads 的規則必須掛在 `html.to-outlook-boot` 或 `html.to-outlook-active` 上。不能有任何一個畫面露出原本的 Threads 頁面。
 - **渲染**：列表、資料夾這類會頻繁更新的區塊，用 `setHtml()`（內容沒變就跳過）或 `patchKeyedChildren()`（逐列更新），不要直接整塊重寫 `innerHTML`。每一列都要有穩定的 key（例如 `p:<postId>`）。
 - **安全**：從 Threads 抓到的文字，插入 HTML 之前一律先經過 `escapeHtml()`。
-- **主題**：Gmail 的樣式只寫在 `theme-gmail.css`，而且要用 `html.to-theme-gmail` 限定範圍。只屬於某個主題的元素，用 `.to-gm-only` 或 `.to-ol-only` 標記。
+- **主題**：Gmail 的樣式只寫在 `theme-gmail.css`，而且要用 `html.to-theme-gmail` 限定範圍；新版 Outlook 淺色的覆寫只寫在 `theme-outlook-light.css`，用 `html.to-theme-outlook-light` 限定範圍。只屬於某個主題的元素，用 `.to-gm-only` 或 `.to-ol-only` 標記。
 - **Parser**：Threads 的 class 名稱常常變，請改用結構特徵判斷，例如 `[data-pressable-container]` 和 `/@user/post/ID` 連結。動態牆上的貼文一定有 `postHref`；右側欄（趨勢、追蹤建議）不能混進貼文列表。首頁開了多個欄位（例如「為你推薦」＋「已儲存」）時，每欄在自己的捲動容器裡捲動，視窗本身不會捲動：只能抓主欄位的貼文，載入更多也要捲主欄位（見 `getMainFeedColumn()`）。內文只取到動作列（讚 / 留言 / 轉發 / 分享）為止，動作列和之後的內容（數字、排序、回覆框）一律略過（見 `findActionBar()`）；新增雜訊過濾時優先用結構判斷，不要再加文字比對。
-- **新增設定**時，要同時更新三份 `DEFAULT_SETTINGS`（`background.js`、`content.js`、`popup/popup.js`）和 popup 的 UI。如果 `boot.js` 需要用到這個設定，也要寫進 `syncBootCache()`。
+- **新增設定**時，要同時更新四份 `DEFAULT_SETTINGS`（`background.js`、`content.js`、`qidian-content.js`、`popup/popup.js`）和 popup 的 UI。如果 `boot.js` 需要用到這個設定，也要寫進 `syncBootCache()`。
 - 新增檔案時，記得加進 `manifest.json`（`npm run check` 會檢查參照的檔案是否存在）。
 - **介面文字（多語系）**：新增的介面文字一律寫成繁體中文並經過 `t()`（`threads-parser.js` 裡是 `tr()`），再到 `src/i18n.js` 的 `EN` 補上英文；`npm run check` 會檢查有沒有漏翻。中文原文就是鍵值，所以中文介面不受影響。`threads-parser.js` 裡用來辨認 Threads 介面的中英文比對規則不要翻譯。
 
@@ -88,6 +95,9 @@ node --test scripts/userscript.test.mjs  # 建置後檢查腳本、安裝連結�
 - [ ] `Esc` 老闆鍵、開啟貼文、展開回覆串都正常
 - [ ] 關閉擴充套件之後，Threads 完全恢復原狀
 - [ ] 在 popup 切換「介面語言」為 English 和繁體中文，畫面與分頁標題都會跟著改變
+- [ ] 起點中文網：書本頁目錄變成郵件清單、卷冊可篩選、章節頁顯示內文與上一章／下一章；`Alt+Shift+O` 關閉後恢復原版頁面
+- [ ] 起點中文網：預設是新版 Outlook 淺色（白底、Outlook 排版），按右上角按鈕或 `T` 可切到深色再切回；重新整理、開其他起點分頁與 popup 的「起點中文網外觀」都維持同一個選擇
+- [ ] 起點中文網：拖曳「我的最愛」與「收件匣」的欄位邊界可調整寬度，按兩下重設
 
 ## 分支與發佈流程
 

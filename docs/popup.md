@@ -1,6 +1,6 @@
 # 彈出視窗（popup）說明
 
-點瀏覽器工具列上的擴充套件圖示，會打開這個彈出視窗。它是唯一的設定介面：所有選項都會存進 `chrome.storage.local`，並且立刻套用到已開啟的 Threads 分頁。popup 本身的文字也會依「介面語言」顯示中文或英文。
+點瀏覽器工具列上的擴充套件圖示，會打開這個彈出視窗。它是唯一的設定介面：所有選項都會存進 `chrome.storage.local`，並且立刻套用到已開啟的 Threads 與起點中文網分頁。popup 本身的文字也會依「介面語言」顯示中文或英文。
 
 ![彈出視窗截圖（選擇 Gmail 主題，目前分頁不是 Threads）](images/popup-gmail-theme.png)
 
@@ -27,11 +27,14 @@
 | 運作中 · 已同步 N 則貼文 | 目前分頁是 Threads，而且偽裝正在運作 |
 | 目前為原版 Threads 介面 | 目前分頁是 Threads，但偽裝已關閉 |
 | 請重新整理 Threads 分頁以啟用 | 目前分頁是 Threads，但 content script 沒有回應（通常是剛安裝或剛更新擴充套件） |
-| 請前往 threads.com 分頁使用 | 目前分頁不是 Threads（截圖就是這種情況） |
+| 運作中 · 已同步 N 章 | 目前分頁是起點中文網的書本頁或章節頁，而且偽裝正在運作 |
+| 目前為原版起點介面 | 目前分頁是起點中文網，但偽裝已關閉 |
+| 請重新整理起點分頁以啟用 | 目前分頁是起點中文網，但 content script 沒有回應（通常是剛安裝或剛更新擴充套件） |
+| 請前往 threads.com 或 qidian.com 分頁使用 | 目前分頁既不是 Threads 也不是起點中文網的書本頁／章節頁（截圖就是這種情況） |
 
 ### 2. 一鍵老闆鍵按鈕
 
-`btn-boss` 會傳送 `TOGGLE_BOSS_MODE` 訊息給**目前的** Threads 分頁，切換到假的工作郵件畫面，再按一次就返回。效果和在頁面上按 `Esc` 相同。如果偽裝原本是關閉的，會先把它打開。目前分頁不是 Threads 的話，只會顯示「目前分頁不是 Threads」。
+`btn-boss` 會傳送 `TOGGLE_BOSS_MODE` 訊息給**目前的** Threads 或起點中文網分頁，切換到假的工作郵件畫面，再按一次就返回。效果和在頁面上按 `Esc` 相同。如果偽裝原本是關閉的，會先把它打開。目前分頁不是支援的網站時，只會顯示「目前分頁不是 Threads 或起點」。
 
 ### 3. 隱私與顯示設定
 
@@ -48,7 +51,8 @@
 
 | 欄位 | `id` / 設定鍵 | 預設 | 作用 |
 |---|---|---|---|
-| 介面主題 | `theme` | `outlook` | `outlook`＝新版 Outlook 深色；`gmail`＝Gmail 淺色。切換後立刻生效，不用重新整理 |
+| 介面主題 | `theme` | `outlook` | **Threads 用**：`outlook`＝新版 Outlook 深色；`gmail`＝Gmail 淺色。切換後立刻生效，不用重新整理。起點中文網固定維持 Outlook 介面，不受這個選項影響 |
+| 起點中文網外觀 | `qidianTheme` | `light` | **起點中文網用**：`light`＝新版 Outlook 淺色（白底，預設）；`dark`＝新版 Outlook 深色。兩者版面與元件完全相同，只換配色。切換後所有起點分頁立刻生效、不用重新整理；起點頁面右上角的「深色模式／淺色模式」按鈕或 `T` 鍵也會同步改這個值 |
 | 介面語言 | `language` | `auto` | `auto`＝跟隨瀏覽器的介面語言（預設跟電腦語系相同）：中文系統顯示繁體中文，其他語言顯示英文。也可以固定選 `zh-TW` 或 `en`。切換後會重建整個介面，不用重新整理 |
 | 左側顯示信箱帳號 | `accountEmail` | `work@company.com.tw` | Outlook：顯示在左側資料夾窗格的帳號標題。Gmail：右上角頭像的字母，以及分頁標題 |
 | 收件者名稱 | `recipientName` | `目前使用者` | 閱讀窗格裡「收件者：」後面顯示的名字 |
@@ -67,15 +71,15 @@ popup.js ──chrome.storage.local.set(patch)─► storage ──onChanged─�
         └─chrome.tabs.sendMessage(SETTINGS_UPDATED)─────────────► content.js
                                                                     │ applySettings()
                                                                     ├─ syncBootCache()   → localStorage（給下次重新整理時的 boot.js 用）
-                                                                    ├─ applyThemeClass() → <html class="to-theme-gmail">
+                                                                    ├─ applyThemeClass() → <html class="to-theme-gmail">（Threads）或 <html class="to-theme-outlook-light">（起點）
                                                                     ├─ ui.updateSettings() → renderAll()
                                                                     └─ applyTabDisguise()
 ```
 
 - 每次變更都會走**兩條路**：寫進 storage，再直接送訊息給分頁。直接送訊息是為了讓開著的分頁馬上更新；寫進 storage 是為了保存設定，也讓其他分頁同步。代價是 `applySettings()` 會被呼叫兩次，不過結果一樣。
 - 第一次讀取設定時，`background.js` 會將預設值與舊版同步設定寫入本機儲存。後續只更新本機設定。
-- 網站的啟動快取只保存啟用狀態、主題與分頁偽裝開關。啟動時先用主題的預設標題，讀取本機設定後再套用自訂標題。
-- `DEFAULT_SETTINGS` 目前有三份（`background.js`、`content.js`、`popup.js`），新增設定時三份都要改。詳見 README 的「協作規則」。
+- 網站的啟動快取只保存啟用狀態、主題（含起點頁面的 `outlook-light`）與分頁偽裝開關。啟動時先用主題的預設標題，讀取本機設定後再套用自訂標題。起點頁面的啟動快取由 `qidian-content.js` 寫入：`outlook` 或 `outlook-light`。
+- `DEFAULT_SETTINGS` 目前有四份（`background.js`、`content.js`、`qidian-content.js`、`popup.js`），新增設定時四份都要改。詳見 README 的「協作規則」。
 
 ## 已知問題與待改善
 

@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS = {
   recipientName: '目前使用者',
   tabTitle: '郵件 - Outlook',
   theme: 'outlook',
+  qidianTheme: 'light',
   language: 'auto'
 };
 
@@ -38,24 +39,32 @@ function localizePage() {
 const BOOL_KEYS = ['enabled', 'blurMedia', 'hoverPeek', 'externalPrefix', 'disguiseTab'];
 const TEXT_KEYS = ['accountEmail', 'recipientName', 'tabTitle'];
 
-async function getActiveThreadsTab() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.url) return null;
-  if (/^https:\/\/(www\.)?threads\.(com|net)\//i.test(tab.url)) {
-    return tab;
-  }
+const THREADS_TAB_RE = /^https:\/\/(www\.)?threads\.(com|net)\//i;
+const QIDIAN_TAB_RE = /^https:\/\/www\.qidian\.com\/(?:book\/\d+\/?|chapter\/\d+\/\d+\/?)(?:[?#].*)?$/i;
+const SITE_TAB_PATTERNS = [
+  'https://www.threads.com/*',
+  'https://threads.com/*',
+  'https://www.threads.net/*',
+  'https://threads.net/*',
+  'https://www.qidian.com/book/*',
+  'https://www.qidian.com/chapter/*'
+];
+
+function siteOfUrl(url) {
+  if (!url) return null;
+  if (THREADS_TAB_RE.test(url)) return 'threads';
+  if (QIDIAN_TAB_RE.test(url)) return 'qidian';
   return null;
 }
 
-async function notifyThreadsTabs(patch) {
-  const tabs = await chrome.tabs.query({
-    url: [
-      'https://www.threads.com/*',
-      'https://threads.com/*',
-      'https://www.threads.net/*',
-      'https://threads.net/*'
-    ]
-  });
+async function getActiveSiteTab() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const site = siteOfUrl(tab?.url);
+  return site ? { tab, site } : null;
+}
+
+async function notifySiteTabs(patch) {
+  const tabs = await chrome.tabs.query({ url: SITE_TAB_PATTERNS });
   for (const t of tabs) {
     if (t.id) {
       chrome.tabs.sendMessage(t.id, { type: 'SETTINGS_UPDATED', settings: patch }).catch(() => {});
@@ -77,7 +86,7 @@ async function initPopup() {
     el.addEventListener('change', async () => {
       const patch = { [k]: el.checked };
       await chrome.storage.local.set(patch);
-      await notifyThreadsTabs(patch);
+      await notifySiteTabs(patch);
     });
   }
 
@@ -87,7 +96,18 @@ async function initPopup() {
     themeEl.addEventListener('change', async () => {
       const patch = { theme: themeEl.value };
       await chrome.storage.local.set(patch);
-      await notifyThreadsTabs(patch);
+      await notifySiteTabs(patch);
+    });
+  }
+
+  // Qidian keeps the Outlook layout; this only picks its dark / light palette.
+  const qidianThemeEl = document.getElementById('opt-qidianTheme');
+  if (qidianThemeEl) {
+    qidianThemeEl.value = settings.qidianTheme === 'dark' ? 'dark' : 'light';
+    qidianThemeEl.addEventListener('change', async () => {
+      const patch = { qidianTheme: qidianThemeEl.value === 'light' ? 'light' : 'dark' };
+      await chrome.storage.local.set(patch);
+      await notifySiteTabs(patch);
     });
   }
 
@@ -105,7 +125,7 @@ async function initPopup() {
         if (I18N.isDefaultText(k, el.value.trim())) el.value = I18N.defaultText(k);
       }
       await chrome.storage.local.set(patch);
-      await notifyThreadsTabs(patch);
+      await notifySiteTabs(patch);
     });
   }
 
@@ -121,40 +141,51 @@ async function initPopup() {
         const val = el.value.trim() || DEFAULT_SETTINGS[k];
         const patch = { [k]: val };
         await chrome.storage.local.set(patch);
-        await notifyThreadsTabs(patch);
+        await notifySiteTabs(patch);
       }, 250);
     });
   }
 
   const statusEl = document.getElementById('status-text');
   const bossBtn = document.getElementById('btn-boss');
-  const activeTab = await getActiveThreadsTab();
+  const active = await getActiveSiteTab();
+  const site = active?.site || null;
 
-  if (activeTab?.id) {
+  if (active?.tab?.id) {
     try {
-      const res = await chrome.tabs.sendMessage(activeTab.id, { type: 'GET_STATUS' });
-      statusEl.textContent = res?.enabled
-        ? t('運作中 · 已同步 {n} 則貼文', { n: res.postCount || 0 })
-        : t('目前為原版 Threads 介面');
+      const res = await chrome.tabs.sendMessage(active.tab.id, { type: 'GET_STATUS' });
+      if (site === 'qidian') {
+        statusEl.textContent = res?.enabled
+          ? t('運作中 · 已同步 {n} 章', { n: res.postCount || 0 })
+          : t('目前為原版起點介面');
+      } else {
+        statusEl.textContent = res?.enabled
+          ? t('運作中 · 已同步 {n} 則貼文', { n: res.postCount || 0 })
+          : t('目前為原版 Threads 介面');
+      }
     } catch (_) {
-      statusEl.textContent = t('請重新整理 Threads 分頁以啟用');
+      statusEl.textContent = site === 'qidian'
+        ? t('請重新整理起點分頁以啟用')
+        : t('請重新整理 Threads 分頁以啟用');
     }
   } else {
-    statusEl.textContent = t('請前往 threads.com 分頁使用');
+    statusEl.textContent = t('請前往 threads.com 或 qidian.com 分頁使用');
   }
 
   bossBtn.addEventListener('click', async () => {
-    const tab = await getActiveThreadsTab();
-    if (!tab?.id) {
-      statusEl.textContent = t('目前分頁不是 Threads');
+    const current = await getActiveSiteTab();
+    if (!current?.tab?.id) {
+      statusEl.textContent = t('目前分頁不是 Threads 或起點');
       return;
     }
     try {
-      const res = await chrome.tabs.sendMessage(tab.id, { type: 'TOGGLE_BOSS_MODE' });
+      const res = await chrome.tabs.sendMessage(current.tab.id, { type: 'TOGGLE_BOSS_MODE' });
       statusEl.textContent = res?.bossMode ? t('🛡️ 老闆鍵已啟用') : t('已返回郵件同步檢視');
       document.getElementById('opt-enabled').checked = true;
     } catch (_) {
-      statusEl.textContent = t('請重新整理 Threads 分頁');
+      statusEl.textContent = current.site === 'qidian'
+        ? t('請重新整理起點分頁')
+        : t('請重新整理 Threads 分頁');
     }
   });
 }
